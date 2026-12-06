@@ -500,9 +500,9 @@ fun CurrentShiftStatusCard(
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 48.dp)
+                        .shadow(6.dp, RoundedCornerShape(14.dp), ambientColor = dyn.primaryNeon)
                         .clip(RoundedCornerShape(14.dp))
                         .bounceClick(onClick = onBreakOvertimeClick)
-                        .shadow(10.dp, RoundedCornerShape(14.dp), ambientColor = dyn.primaryNeon)
                         .testTag("dashboard_break_overtime_button"),
                     shape = RoundedCornerShape(14.dp),
                     color = Color.Transparent
@@ -548,6 +548,7 @@ fun CurrentShiftStatusCard(
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
+                        .clip(RoundedCornerShape(14.dp))
                         .bounceClick(onClick = onShiftNoteClick)
                         .testTag("dashboard_shift_note_button"),
                     shape = RoundedCornerShape(14.dp),

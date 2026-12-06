@@ -231,7 +231,7 @@ fun Modifier.bounceClick(
             enabled = enabled,
             onClick = {
                 if (hapticFeedback) {
-                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 }
                 onClick()
             }

@@ -26,6 +26,7 @@ import com.example.data.notification.NotificationDispatchResult
 import com.example.data.notification.ShiftNotificationHelper
 import com.example.data.notification.ShiftReminderScheduler
 import com.example.data.repository.ShiftRepository
+import com.example.ui.components.ShiftGlanceWidget
 import com.example.ui.i18n.AppLanguage
 import com.example.ui.i18n.formatMonthTitleLocalized
 import com.example.ui.i18n.localizedName
@@ -690,6 +691,7 @@ class ShiftViewModel(application: Application) : AndroidViewModel(application) {
         _inspectedDay.value = repository.getShiftForDate(date)
         _dutyTelemetry.value = repository.calculateDutyTelemetry()
         ShiftReminderScheduler.syncReminders(getApplication(), repository)
+        ShiftGlanceWidget.updateWidgets(getApplication())
         runCatching { Toast.makeText(getApplication(), t("Vardiya güncellendi", "Shift updated"), Toast.LENGTH_SHORT).show() }
     }
 
@@ -699,6 +701,7 @@ class ShiftViewModel(application: Application) : AndroidViewModel(application) {
         _inspectedDay.value = repository.getShiftForDate(date)
         _dutyTelemetry.value = repository.calculateDutyTelemetry()
         ShiftReminderScheduler.syncReminders(getApplication(), repository)
+        ShiftGlanceWidget.updateWidgets(getApplication())
         runCatching { Toast.makeText(getApplication(), t("Orijinal döngüye sıfırlandı", "Reset to original cycle"), Toast.LENGTH_SHORT).show() }
     }
 

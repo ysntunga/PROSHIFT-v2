@@ -196,7 +196,7 @@ fun QrMatchingScreen(
                 // Filter Button with bounce animation & Toast feedback
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(48.dp)
                         .background(
                             if (selectedMatrixFilter != 2) dyn.dayShiftBg else dyn.surfaceElevated,
                             RoundedCornerShape(10.dp)
@@ -209,9 +209,9 @@ fun QrMatchingScreen(
                         .bounceClick {
                             selectedMatrixFilter = (selectedMatrixFilter + 1) % 3
                             val toastMsg = when (selectedMatrixFilter) {
-                                0 -> trEn(isEn, "Filtre: 🎉 Ortak İzin Günleri", "Filter: 🎉 Common Days Off")
-                                1 -> trEn(isEn, "Filtre: 👥 Birlikte Nöbet Günleri", "Filter: 👥 Common Shift Days")
-                                else -> trEn(isEn, "Filtre: 📋 Tüm Eşleşme ve Takaslar", "Filter: 📋 All Matches & Swaps")
+                                0 -> trEn(isEn, "Filtre: Ortak İzin Günleri", "Filter: Common Days Off")
+                                1 -> trEn(isEn, "Filtre: Birlikte Nöbet Günleri", "Filter: Common Shift Days")
+                                else -> trEn(isEn, "Filtre: Tüm Eşleşme ve Takaslar", "Filter: All Matches & Swaps")
                             }
                             Toast.makeText(context, toastMsg, Toast.LENGTH_SHORT).show()
                         },

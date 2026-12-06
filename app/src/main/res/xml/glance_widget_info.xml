@@ -4,6 +4,7 @@
     android:minHeight="110dp"
     android:updatePeriodMillis="1800000"
     android:description="@string/app_name"
+    android:initialLayout="@layout/widget_proshift_status"
     android:previewImage="@drawable/proshift_launcher_badge"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen">

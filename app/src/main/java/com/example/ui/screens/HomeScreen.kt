@@ -38,6 +38,7 @@ import com.example.ui.components.UserAvatarImage
 import com.example.ui.i18n.trEn
 import com.example.ui.theme.DynamicTheme
 import com.example.ui.viewmodel.AppScreen
+import com.example.ui.viewmodel.HomeUiState
 import com.example.ui.viewmodel.ShiftViewModel
 import java.time.LocalDateTime
 
@@ -46,13 +47,12 @@ fun HomeScreen(
     viewModel: ShiftViewModel,
     modifier: Modifier = Modifier
 ) {
-    val telemetry by viewModel.dutyTelemetry.collectAsState()
+    val homeUiState by viewModel.homeUiState.collectAsState()
     val settings by viewModel.userSettings.collectAsState()
-    val weeklyDays by viewModel.weeklyStripDays.collectAsState()
-    val timesheetStats by viewModel.timesheetStats.collectAsState()
     val dyn = DynamicTheme.colors
 
-    val currentNow = remember(telemetry.remainingSeconds) { LocalDateTime.now() }
+    val activeTelemetry = (homeUiState as? HomeUiState.Success)?.telemetry
+    val currentNow = remember(activeTelemetry?.remainingSeconds) { LocalDateTime.now() }
 
     Column(
         modifier = modifier
@@ -106,18 +106,40 @@ fun HomeScreen(
             }
         }
 
-        // Dashboard Overview Component (Live countdown dial, weekly flow strip, metrics duo cards)
-        ShiftDashboardOverview(
-            telemetry = telemetry,
-            weeklyDays = weeklyDays,
-            timesheetStats = timesheetStats,
-            onBreakOvertimeClick = { viewModel.openBreakOvertimeDialog() },
-            onShiftNoteClick = { viewModel.openShiftNoteDialog() },
-            onNextShiftClick = { viewModel.navigateTo(AppScreen.CALENDAR) },
-            onMonthlyHoursClick = { viewModel.navigateTo(AppScreen.ADD_OVERTIME) },
-            onTimesheetClick = { viewModel.navigateTo(AppScreen.TIMESHEET) },
-            onInspectDay = { day: ShiftDay -> viewModel.inspectDay(day) },
-            now = currentNow
-        )
+        when (val state = homeUiState) {
+            is HomeUiState.Success -> {
+                ShiftDashboardOverview(
+                    telemetry = state.telemetry,
+                    weeklyDays = state.weeklyDays,
+                    timesheetStats = state.timesheetStats,
+                    onBreakOvertimeClick = { viewModel.openBreakOvertimeDialog() },
+                    onShiftNoteClick = { viewModel.openShiftNoteDialog() },
+                    onNextShiftClick = { viewModel.navigateTo(AppScreen.CALENDAR) },
+                    onMonthlyHoursClick = { viewModel.navigateTo(AppScreen.ADD_OVERTIME) },
+                    onTimesheetClick = { viewModel.navigateTo(AppScreen.TIMESHEET) },
+                    onInspectDay = { day: ShiftDay -> viewModel.inspectDay(day) },
+                    now = currentNow
+                )
+            }
+            else -> {
+                // Fallback to telemetry StateFlow
+                val fallbackTelemetry by viewModel.dutyTelemetry.collectAsState()
+                val fallbackWeeklyDays by viewModel.weeklyStripDays.collectAsState()
+                val fallbackTimesheetStats by viewModel.timesheetStats.collectAsState()
+
+                ShiftDashboardOverview(
+                    telemetry = fallbackTelemetry,
+                    weeklyDays = fallbackWeeklyDays,
+                    timesheetStats = fallbackTimesheetStats,
+                    onBreakOvertimeClick = { viewModel.openBreakOvertimeDialog() },
+                    onShiftNoteClick = { viewModel.openShiftNoteDialog() },
+                    onNextShiftClick = { viewModel.navigateTo(AppScreen.CALENDAR) },
+                    onMonthlyHoursClick = { viewModel.navigateTo(AppScreen.ADD_OVERTIME) },
+                    onTimesheetClick = { viewModel.navigateTo(AppScreen.TIMESHEET) },
+                    onInspectDay = { day: ShiftDay -> viewModel.inspectDay(day) },
+                    now = currentNow
+                )
+            }
+        }
     }
 }

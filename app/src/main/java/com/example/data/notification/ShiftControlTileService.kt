@@ -9,12 +9,15 @@ import android.service.quicksettings.TileService
 import com.example.MainActivity
 import com.example.R
 import com.example.data.repository.ShiftRepository
+import com.example.ui.i18n.AppLanguage
+import com.example.ui.i18n.localizedNextShiftHoursRemaining
+import com.example.ui.i18n.localizedNextShiftTitle
 import java.time.LocalDateTime
+import java.util.Locale
 
 /**
  * Android Quick Settings Tile Service for PROSHIFT.
- * Allows users to check duty status and trigger 1-tap break/shift controls
- * directly from Android's quick settings notification shade.
+ * Displays live duty countdown in active mode, and next shift countdown in rest mode.
  */
 class ShiftControlTileService : TileService() {
 
@@ -50,24 +53,32 @@ class ShiftControlTileService : TileService() {
 
     private fun updateTileState() {
         val tile = qsTile ?: return
-        val repository = ShiftRepository(applicationContext)
+        val context = applicationContext
+        val repository = ShiftRepository(context)
+        val settings = repository.userSettings.value
+        val cfg = context.resources.configuration
+        val sysLocale = if (!cfg.locales.isEmpty) cfg.locales[0] else Locale.getDefault()
+        val isEnglish = AppLanguage.resolveIsEnglish(settings.appLanguage, sysLocale)
+
         val telemetry = repository.calculateDutyTelemetry(LocalDateTime.now())
 
         if (telemetry.isOnDuty) {
             tile.state = Tile.STATE_ACTIVE
-            tile.label = "PROSHIFT • Nöbet"
+            tile.label = if (isEnglish) "PROSHIFT • Duty" else "PROSHIFT • Nöbet"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 tile.subtitle = telemetry.remainingFormatted
             }
         } else {
             tile.state = Tile.STATE_INACTIVE
-            tile.label = "PROSHIFT • İstirahat"
+            tile.label = if (isEnglish) "PROSHIFT • Off" else "PROSHIFT • İstirahat"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                tile.subtitle = "Serbest Zaman"
+                val nextTitle = telemetry.localizedNextShiftTitle(isEnglish)
+                val remaining = telemetry.localizedNextShiftHoursRemaining(isEnglish)
+                tile.subtitle = "$nextTitle ($remaining)"
             }
         }
         runCatching {
-            tile.icon = Icon.createWithResource(applicationContext, R.drawable.ic_notification_proshift)
+            tile.icon = Icon.createWithResource(context, R.drawable.ic_notification_proshift)
         }
         tile.updateTile()
     }

@@ -3,18 +3,20 @@ package com.example.ui.components
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 import com.example.MainActivity
 import com.example.R
 import com.example.data.repository.ShiftRepository
+import com.example.ui.i18n.AppLanguage
 import java.time.LocalDateTime
+import java.util.Locale
 
 /**
  * PROSHIFT Home Screen Widget Receiver (AppWidgetProvider).
- * Renders the live duty status, next shift time, and remaining duty hours
- * directly on the user's Android home launcher screen.
+ * Renders live duty status, next shift time, and remaining duty hours with dark titanium theme.
  */
 class ShiftGlanceWidget : AppWidgetProvider() {
 
@@ -27,7 +29,7 @@ class ShiftGlanceWidget : AppWidgetProvider() {
         val telemetry = repository.calculateDutyTelemetry(LocalDateTime.now())
 
         for (appWidgetId in appWidgetIds) {
-            updateAppWidget(context, appWidgetManager, appWidgetId, telemetry)
+            updateAppWidget(context, appWidgetManager, appWidgetId, repository, telemetry)
         }
     }
 
@@ -35,8 +37,14 @@ class ShiftGlanceWidget : AppWidgetProvider() {
         context: Context,
         appWidgetManager: AppWidgetManager,
         appWidgetId: Int,
+        repository: ShiftRepository,
         telemetry: com.example.data.model.DutyTelemetry
     ) {
+        val settings = repository.userSettings.value
+        val cfg = context.resources.configuration
+        val sysLocale = if (!cfg.locales.isEmpty) cfg.locales[0] else Locale.getDefault()
+        val isEnglish = AppLanguage.resolveIsEnglish(settings.appLanguage, sysLocale)
+
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
@@ -47,20 +55,33 @@ class ShiftGlanceWidget : AppWidgetProvider() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        // Create RemoteViews using layout
-        val views = RemoteViews(context.packageName, android.R.layout.simple_list_item_2).apply {
+        val views = RemoteViews(context.packageName, R.layout.widget_proshift_status).apply {
+            val statusText = if (telemetry.isOnDuty) {
+                if (isEnglish) "ON DUTY" else "NÖBETTE"
+            } else {
+                if (isEnglish) "OFF DUTY" else "İSTİRAHATTE"
+            }
+            setTextViewText(R.id.widget_status_badge, statusText)
+            setTextViewText(R.id.widget_main_timer, telemetry.remainingFormatted)
             setTextViewText(
-                android.R.id.text1,
-                if (telemetry.isOnDuty) "PROSHIFT • Nöbetde" else "PROSHIFT • İstirahat"
+                R.id.widget_subtitle,
+                "${telemetry.nextShiftTitle} • ${telemetry.nextShiftDetails}"
             )
-            setTextViewText(
-                android.R.id.text2,
-                "Kalan: ${telemetry.remainingFormatted} • ${telemetry.nextShiftTitle}"
-            )
-            setOnClickPendingIntent(android.R.id.text1, pendingIntent)
-            setOnClickPendingIntent(android.R.id.text2, pendingIntent)
+            setOnClickPendingIntent(R.id.widget_container, pendingIntent)
         }
 
         appWidgetManager.updateAppWidget(appWidgetId, views)
+    }
+
+    companion object {
+        fun updateWidgets(context: Context) {
+            val intent = Intent(context, ShiftGlanceWidget::class.java).apply {
+                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                val ids = AppWidgetManager.getInstance(context)
+                    .getAppWidgetIds(ComponentName(context, ShiftGlanceWidget::class.java))
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+            }
+            context.sendBroadcast(intent)
+        }
     }
 }
