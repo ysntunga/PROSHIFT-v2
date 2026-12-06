@@ -58,6 +58,19 @@ enum class AppScreen {
     QR_SCANNER
 }
 
+/**
+ * Type-safe Google MAD architecture UI State interface for the Home Dashboard.
+ */
+sealed interface HomeUiState {
+    object Loading : HomeUiState
+    data class Success(
+        val telemetry: DutyTelemetry,
+        val weeklyDays: List<ShiftDay>,
+        val timesheetStats: TimesheetStats
+    ) : HomeUiState
+    data class Error(val message: String) : HomeUiState
+}
+
 class ShiftViewModel(application: Application) : AndroidViewModel(application) {
 
     val repository = ShiftRepository(application)
@@ -161,6 +174,14 @@ class ShiftViewModel(application: Application) : AndroidViewModel(application) {
         SharingStarted.Eagerly,
         repository.calculateTimesheetStats(initialToday.year, initialToday.monthValue)
     )
+
+    val homeUiState: StateFlow<HomeUiState> = combine(
+        dutyTelemetry,
+        weeklyStripDays,
+        timesheetStats
+    ) { telemetry, days, stats ->
+        HomeUiState.Success(telemetry, days, stats)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState.Loading)
 
     val matchResults: StateFlow<List<ShiftMatchDay>> = combine(
         _selectedColleague,
