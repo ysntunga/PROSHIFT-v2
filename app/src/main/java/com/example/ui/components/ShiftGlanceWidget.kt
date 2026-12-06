@@ -11,6 +11,8 @@ import com.example.MainActivity
 import com.example.R
 import com.example.data.repository.ShiftRepository
 import com.example.ui.i18n.AppLanguage
+import com.example.ui.i18n.localizedNextShiftDetails
+import com.example.ui.i18n.localizedNextShiftTitle
 import java.time.LocalDateTime
 import java.util.Locale
 
@@ -63,9 +65,11 @@ class ShiftGlanceWidget : AppWidgetProvider() {
             }
             setTextViewText(R.id.widget_status_badge, statusText)
             setTextViewText(R.id.widget_main_timer, telemetry.remainingFormatted)
+            val nextTitle = telemetry.localizedNextShiftTitle(isEnglish)
+            val nextDetails = telemetry.localizedNextShiftDetails(isEnglish)
             setTextViewText(
                 R.id.widget_subtitle,
-                "${telemetry.nextShiftTitle} • ${telemetry.nextShiftDetails}"
+                "$nextTitle • $nextDetails"
             )
             setOnClickPendingIntent(R.id.widget_container, pendingIntent)
         }
