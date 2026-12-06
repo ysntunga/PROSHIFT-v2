@@ -22,8 +22,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Home
@@ -192,6 +200,44 @@ fun Modifier.ultraThinFrostedSurface(
         shape = shape
     )
 
+/**
+ * Tactile spring-bounce click modifier with haptic feedback ticks.
+ * Gives UI components a high-end, responsive feel like premium native iOS/Android apps.
+ */
+@Composable
+fun Modifier.bounceClick(
+    enabled: Boolean = true,
+    hapticFeedback: Boolean = true,
+    onClick: () -> Unit
+): Modifier {
+    val haptics = LocalHapticFeedback.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.95f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessLow
+        ),
+        label = "bounce_scale"
+    )
+
+    return this
+        .graphicsLayer(scaleX = scale, scaleY = scale)
+        .clickable(
+            interactionSource = interactionSource,
+            indication = null,
+            enabled = enabled,
+            onClick = {
+                if (hapticFeedback) {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                }
+                onClick()
+            }
+        )
+}
+
 @Composable
 fun FloatingDockBottomNav(
     currentScreen: AppScreen,
@@ -330,7 +376,7 @@ private fun DockNavItem(
                         .padding(horizontal = 8.dp, vertical = 6.dp)
                 }
             )
-            .clickable(onClick = onClick)
+            .bounceClick(onClick = onClick)
             .testTag(testTag),
         contentAlignment = Alignment.Center
     ) {

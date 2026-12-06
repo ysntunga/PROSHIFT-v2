@@ -501,7 +501,7 @@ fun CurrentShiftStatusCard(
                         .weight(1f)
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .clickable(onClick = onBreakOvertimeClick)
+                        .bounceClick(onClick = onBreakOvertimeClick)
                         .shadow(10.dp, RoundedCornerShape(14.dp), ambientColor = dyn.primaryNeon)
                         .testTag("dashboard_break_overtime_button"),
                     shape = RoundedCornerShape(14.dp),
@@ -544,37 +544,40 @@ fun CurrentShiftStatusCard(
                     }
                 }
 
-                OutlinedCard(
-                    onClick = onShiftNoteClick,
+                Surface(
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
+                        .bounceClick(onClick = onShiftNoteClick)
                         .testTag("dashboard_shift_note_button"),
                     shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.outlinedCardColors(
-                        containerColor = dyn.surfaceElevated.copy(alpha = 0.88f)
-                    ),
-                    border = BorderStroke(1.dp, dyn.borderSubtle)
+                    color = dyn.surfaceElevated.copy(alpha = 0.88f)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .border(1.dp, dyn.borderSubtle, RoundedCornerShape(14.dp)),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.EditNote,
-                            contentDescription = trEn("Nöbet Notu", "Shift Note"),
-                            tint = dyn.accentCyan,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = trEn("Nöbet Notu", "Shift Note"),
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = dyn.textPrimary,
-                            maxLines = 1
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.EditNote,
+                                contentDescription = trEn("Nöbet Notu", "Shift Note"),
+                                tint = dyn.accentCyan,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = trEn("Nöbet Notu", "Shift Note"),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = dyn.textPrimary,
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
             }
