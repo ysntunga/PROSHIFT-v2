@@ -96,6 +96,7 @@ import com.example.ui.i18n.localizedTitle
 import com.example.ui.i18n.trEn
 import com.example.ui.viewmodel.AppScreen
 import com.example.ui.viewmodel.ShiftViewModel
+import com.example.ui.components.bounceClick
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -192,21 +193,34 @@ fun QrMatchingScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Filter Button
+                // Filter Button with bounce animation & Toast feedback
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .background(dyn.surfaceElevated, RoundedCornerShape(10.dp))
-                        .border(1.dp, dyn.borderSubtle, RoundedCornerShape(10.dp))
-                        .clickable {
+                        .background(
+                            if (selectedMatrixFilter != 2) dyn.dayShiftBg else dyn.surfaceElevated,
+                            RoundedCornerShape(10.dp)
+                        )
+                        .border(
+                            1.dp,
+                            if (selectedMatrixFilter != 2) dyn.accentCyan else dyn.borderSubtle,
+                            RoundedCornerShape(10.dp)
+                        )
+                        .bounceClick {
                             selectedMatrixFilter = (selectedMatrixFilter + 1) % 3
+                            val toastMsg = when (selectedMatrixFilter) {
+                                0 -> trEn(isEn, "Filtre: 🎉 Ortak İzin Günleri", "Filter: 🎉 Common Days Off")
+                                1 -> trEn(isEn, "Filtre: 👥 Birlikte Nöbet Günleri", "Filter: 👥 Common Shift Days")
+                                else -> trEn(isEn, "Filtre: 📋 Tüm Eşleşme ve Takaslar", "Filter: 📋 All Matches & Swaps")
+                            }
+                            Toast.makeText(context, toastMsg, Toast.LENGTH_SHORT).show()
                         },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Filled.FilterList,
                         contentDescription = trEn(isEn, "Filtreyi Değiştir", "Cycle Filter"),
-                        tint = dyn.accentCyan,
+                        tint = if (selectedMatrixFilter != 2) dyn.accentCyan else dyn.textSecondary,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -217,7 +231,7 @@ fun QrMatchingScreen(
                         .size(48.dp)
                         .background(dyn.surfaceElevated, RoundedCornerShape(10.dp))
                         .border(1.dp, dyn.borderSubtle, RoundedCornerShape(10.dp))
-                        .clickable {
+                        .bounceClick {
                             viewModel.navigateTo(AppScreen.QR_SCANNER)
                         }
                         .testTag("btn_add_colleague_qr"),
