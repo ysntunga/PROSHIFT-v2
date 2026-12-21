@@ -1,0 +1,26 @@
+{
+    "data_safety_mismatches": [
+        {
+            "data_type": "Files and docs",
+            "local_view": "Detected in code (Evidence: In QrScannerScreen.kt (line 1649) and TimesheetPdfExporter.kt (line 238), files/documents (text/plain and PDF exports) are shared via Intent.ACTION_SEND through the system chooser. This transfer is explicitly initiated by the user to a third-party app of their choice., In TimesheetPdfExporter.kt and PdfPreviewSheet.kt, the application generates timesheet PDF documents on-device and allows users to manually export or share them via the Android Share Sheet (Intent.ACTION_SEND with application/pdf). The sharing process is entirely user-initiated to a user-selected third-party destination.)",
+            "play_view": "Not declared in Play Store",
+            "status": "Exempt: Obvious core functionality"
+        }
+    ],
+    "findings": [],
+    "manual_review": [],
+    "metadata": {
+        "app_id": "com.aistudio.vardiyadongu.tkvswz",
+        "overall_compliance": "Compliant",
+        "scan_date": "2026-12-09T15:19:25.190358"
+    },
+    "suggested_declaration": {
+        "collected_data": [
+            {
+                "data_type": "Files and docs",
+                "linked_to_user": false,
+                "purpose": "App functionality"
+            }
+        ]
+    }
+}

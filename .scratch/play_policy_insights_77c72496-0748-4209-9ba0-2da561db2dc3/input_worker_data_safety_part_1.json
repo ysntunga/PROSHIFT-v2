@@ -1,0 +1,82 @@
+{
+    "APP_DIR": "C:\\Users\\Yasin TUNGA\\Downloads\\PROSHIFT-v2-main\\PROSHIFT-v2-main",
+    "APP_NAME": "app_name",
+    "GOAL_NAME": "data_safety_part_1",
+    "PACKAGE_NAME": "com.aistudio.vardiyadongu.tkvswz",
+    "REPO_ROOT": "C:\\Users\\Yasin TUNGA\\.android-studio\\skills\\play-policy-insights",
+    "TARGET_SDK": 36,
+    "TEMP_DIR": "C:\\Users\\Yasin TUNGA\\Downloads\\PROSHIFT-v2-main\\PROSHIFT-v2-main\\.scratch\\play_policy_insights_77c72496-0748-4209-9ba0-2da561db2dc3",
+    "data_sources": {
+        "OTHER_APP_PERFORMANCE": {
+            "description": "Any other app performance data excluding crash log data (e.g., stack traces) and diagnostics (e.g., battery life, loading time, latency, or framerate).",
+            "findings": [
+                "app\\src\\main\\java\\com\\example\\data\\notification\\ShiftControlTileService.kt (Pattern: telemetry)",
+                "app\\src\\main\\java\\com\\example\\data\\notification\\ShiftNotificationHelper.kt (Pattern: telemetry)",
+                "app\\src\\main\\java\\com\\example\\data\\notification\\ShiftReminderReceiver.kt (Pattern: telemetry)"
+            ]
+        },
+        "OTHER_AUDIO": {
+            "description": "Any other user-created or user-provided audio files.",
+            "findings": [
+                "app\\src\\main\\java\\com\\example\\data\\notification\\ShiftNotificationHelper.kt (Pattern: RingtoneManager)"
+            ]
+        },
+        "USER_ACCOUNT": {
+            "description": "Identifiers that relate to an identifiable person. For example, an account ID, account number, or account name.",
+            "findings": [
+                "app\\src\\main\\java\\com\\example\\data\\notification\\ShiftNotificationHelper.kt (Pattern: uid)",
+                "firestore.test.js (Pattern: uid)"
+            ]
+        }
+    },
+    "disclosure": [
+        "app\\src\\main\\java\\com\\example\\MainActivity.kt (Pattern: Dialog)",
+        "app\\src\\main\\java\\com\\example\\data\\engine\\TimesheetPdfExporter.kt (Pattern: share)",
+        "app\\src\\main\\java\\com\\example\\data\\notification\\ShiftReminderReceiver.kt (Pattern: share)",
+        "app\\src\\main\\java\\com\\example\\ui\\components\\CommonComponents.kt (Pattern: AlertDialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\components\\ManualColleagueSheet.kt (Pattern: Dialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\components\\NotificationPreferencesCard.kt (Pattern: Dialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\components\\OnboardingWizardDialog.kt (Pattern: Dialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\components\\PdfPreviewSheet.kt (Pattern: collect)",
+        "app\\src\\main\\java\\com\\example\\ui\\components\\PickersAndDialogs.kt (Pattern: AlertDialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\AddOvertimeScreen.kt (Pattern: Dialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\CalendarScreen.kt (Pattern: AlertDialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\HomeScreen.kt (Pattern: Dialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\OnboardingScreen.kt (Pattern: collect)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\ProfileScreen.kt (Pattern: AlertDialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\QrMatchingScreen.kt (Pattern: AlertDialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\QrScannerScreen.kt (Pattern: Dialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\SettingsScreen.kt (Pattern: AlertDialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\TimesheetScreen.kt (Pattern: AlertDialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\WelcomeScreen.kt (Pattern: collect)",
+        "app\\src\\main\\java\\com\\example\\ui\\screens\\WizardScreen.kt (Pattern: AlertDialog)",
+        "app\\src\\main\\java\\com\\example\\ui\\viewmodel\\ShiftViewModel.kt (Pattern: Dialog)",
+        "app\\src\\main\\res\\xml\\backup_rules.xml (Pattern: share)",
+        "app\\src\\main\\res\\xml\\data_extraction_rules.xml (Pattern: share)",
+        "firestore.test.js (Pattern: collect)"
+    ],
+    "exact_alarm": [
+        "app\\src\\main\\java\\com\\example\\data\\notification\\ShiftNotificationHelper.kt (Pattern: AlarmManager)",
+        "app\\src\\main\\java\\com\\example\\data\\notification\\ShiftReminderScheduler.kt (Pattern: setExact)"
+    ],
+    "found_urls": [],
+    "requested_permissions": {
+        "PHOTOS": [
+            "android.permission.CAMERA"
+        ],
+        "VIDEOS": [
+            "android.permission.CAMERA"
+        ]
+    },
+    "semantic_files": {
+        "AUDIO": [
+            "DynamicTheme.kt"
+        ],
+        "CONFIG": [
+            "firebase_applet_config.xml"
+        ],
+        "SUPPORT": [
+            "ShiftNotificationHelper.kt"
+        ]
+    }
+}

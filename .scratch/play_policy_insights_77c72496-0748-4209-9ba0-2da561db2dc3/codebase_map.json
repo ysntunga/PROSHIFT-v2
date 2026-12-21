@@ -1,0 +1,12 @@
+{
+    "key_files": {
+        "gradles": [
+            "C:\\Users\\Yasin TUNGA\\Downloads\\PROSHIFT-v2-main\\PROSHIFT-v2-main\\build.gradle.kts",
+            "C:\\Users\\Yasin TUNGA\\Downloads\\PROSHIFT-v2-main\\PROSHIFT-v2-main\\settings.gradle.kts",
+            "C:\\Users\\Yasin TUNGA\\Downloads\\PROSHIFT-v2-main\\PROSHIFT-v2-main\\app\\build.gradle.kts"
+        ],
+        "manifests": [
+            "C:\\Users\\Yasin TUNGA\\Downloads\\PROSHIFT-v2-main\\PROSHIFT-v2-main\\app\\src\\main\\AndroidManifest.xml"
+        ]
+    }
+}

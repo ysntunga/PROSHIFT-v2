@@ -1,0 +1,75 @@
+{
+  "domain": "Data Safety and Privacy",
+  "findings": [
+    {
+      "psl_constant": "OTHER_AUDIO",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/ui/components/NotificationPreferencesCard.kt"
+      ],
+      "evidence": "In NotificationPreferencesCard.kt, the notification sound button opens system sound settings via onOpenSoundSettings(). No user audio files are collected, stored, or transmitted off-device.",
+      "recommendation": "No action required. Notification sound settings interactions are strictly local and open device system preferences.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "POLITICAL_RELIGIOUS_BELIEFS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/data/engine/ShiftEngine.kt"
+      ],
+      "evidence": "In ShiftEngine.kt, religiousHolidaysByYear defines a static lookup map of official public and religious holidays in Turkey (such as Ramazan and Kurban Bayramı) to calculate statutory holiday shift pay on-device. No personal political or religious beliefs of the user are collected or transmitted.",
+      "recommendation": "No action required. Static holiday lookup tables used for payroll and shift calculations do not constitute personal data collection.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "PERSONAL_INFO_OTHER",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/data/repository/ShiftRepository.kt",
+        "app/src/main/java/com/example/data/engine/TimesheetPdfExporter.kt"
+      ],
+      "evidence": "In ShiftRepository.kt, the user's birth date (birth_date) is saved in local SharedPreferences and passed to ShiftEngine.annualLeaveDays() to calculate legal annual leave entitlement under Turkish Labor Law Art. 53. The data remains strictly on-device and is never transmitted to remote servers.",
+      "recommendation": "No action required. Local storage of date of birth for on-device statutory leave calculations is exempt from Data Safety collection requirements.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "FILES_AND_DOCS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "**Manual Sharing**: **Policy Exempt**. User triggers transfer to 3P; no disclosure or declaration needed.",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/data/engine/TimesheetPdfExporter.kt",
+        "app/src/main/java/com/example/ui/components/PdfPreviewSheet.kt"
+      ],
+      "evidence": "In TimesheetPdfExporter.kt and PdfPreviewSheet.kt, the application generates timesheet PDF documents on-device and allows users to manually export or share them via the Android Share Sheet (Intent.ACTION_SEND with application/pdf). The sharing process is entirely user-initiated to a user-selected third-party destination.",
+      "recommendation": "Ensure that file exports remain user-initiated via explicit user actions (such as tapping the Share or Export PDF button).",
+      "is_transferred": true,
+      "user_initiated": true,
+      "is_third_party": true,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "App functionality",
+      "linked_to_user": false
+    }
+  ]
+}

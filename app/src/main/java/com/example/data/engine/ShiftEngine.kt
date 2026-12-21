@@ -374,4 +374,55 @@ object ShiftEngine {
             holidayWorkDaysCount = holidayWorkDays
         )
     }
+
+    /**
+     * Smart Holiday Bridge Opportunity Detector (Akıllı Köprü İzin Asistanı):
+     * Analyzes public & religious holidays in [monthDays] and computes high-ROI leave opportunities.
+     */
+    fun computeSmartHolidayBridgeOpportunities(
+        monthDays: List<ShiftDay>
+    ): List<com.example.data.model.HolidayBridgeOpportunity> {
+        val opportunities = mutableListOf<com.example.data.model.HolidayBridgeOpportunity>()
+        if (monthDays.isEmpty()) return opportunities
+
+        for (day in monthDays) {
+            val date = day.date
+            val holiday = holidayForDate(date) ?: continue
+            val dow = date.dayOfWeek.value // 1: Mon, 2: Tue, 3: Wed, 4: Thu, 5: Fri, 6: Sat, 7: Sun
+
+            if (dow == 4) {
+                val fridayDate = date.plusDays(1)
+                opportunities.add(
+                    com.example.data.model.HolidayBridgeOpportunity(
+                        title = "${holiday.name} & Hafta Sonu Birleşimi",
+                        bridgeDate = fridayDate,
+                        leaveDaysRequired = 1,
+                        totalRestDaysAchieved = 4,
+                        roiMultiplier = 4.0,
+                        descriptionTr = "${fridayDate.dayOfMonth} ${monthNameTr(fridayDate.monthValue)} Cuma günü 1 gün izin alarak 4 gün kesintisiz tatil yapabilirsiniz.",
+                        descriptionEn = "Take 1 day off on Friday, ${fridayDate.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${fridayDate.dayOfMonth} for 4 consecutive days of rest."
+                    )
+                )
+            } else if (dow == 2) {
+                val mondayDate = date.minusDays(1)
+                opportunities.add(
+                    com.example.data.model.HolidayBridgeOpportunity(
+                        title = "${holiday.name} & Hafta Sonu Birleşimi",
+                        bridgeDate = mondayDate,
+                        leaveDaysRequired = 1,
+                        totalRestDaysAchieved = 4,
+                        roiMultiplier = 4.0,
+                        descriptionTr = "${mondayDate.dayOfMonth} ${monthNameTr(mondayDate.monthValue)} Pazartesi günü 1 gün izin alarak 4 gün kesintisiz tatil yapabilirsiniz.",
+                        descriptionEn = "Take 1 day off on Monday, ${mondayDate.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${mondayDate.dayOfMonth} for 4 consecutive days of rest."
+                    )
+                )
+            }
+        }
+        return opportunities.distinctBy { it.bridgeDate }
+    }
+
+    private fun monthNameTr(month: Int): String = when (month) {
+        1 -> "Ocak"; 2 -> "Şubat"; 3 -> "Mart"; 4 -> "Nisan"; 5 -> "Mayıs"; 6 -> "Haziran"
+        7 -> "Temmuz"; 8 -> "Ağustos"; 9 -> "Eylül"; 10 -> "Ekim"; 11 -> "Kasım"; else -> "Aralık"
+    }
 }

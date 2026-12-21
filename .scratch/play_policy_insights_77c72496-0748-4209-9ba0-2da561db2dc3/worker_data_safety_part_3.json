@@ -1,0 +1,60 @@
+{
+  "domain": "Data Safety and Privacy",
+  "findings": [
+    {
+      "psl_constant": "FILES_AND_DOCS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Manual Sharing",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/ui/screens/QrScannerScreen.kt",
+        "app/src/main/java/com/example/data/engine/TimesheetPdfExporter.kt"
+      ],
+      "evidence": "In QrScannerScreen.kt (line 1649) and TimesheetPdfExporter.kt (line 238), files/documents (text/plain and PDF exports) are shared via Intent.ACTION_SEND through the system chooser. This transfer is explicitly initiated by the user to a third-party app of their choice.",
+      "recommendation": "Manual sharing of files via system Intent.ACTION_SEND is user-initiated and third-party exempt under Google Play policy. If declared in the Data Safety form, mark as user-initiated manual sharing.",
+      "is_transferred": true,
+      "user_initiated": true,
+      "is_third_party": true,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "App functionality",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "AUDIO",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/ui/components/CommonComponents.kt",
+        "app/src/main/java/com/example/ui/screens/TimesheetScreen.kt"
+      ],
+      "evidence": "Static pattern search matched the string 'record' in UI text labels ('mola durumunuzu kaydedin' in CommonComponents.kt and 'recorded with extra pay' in TimesheetScreen.kt). No actual voice or audio recording logic exists in the application.",
+      "recommendation": "No voice or sound recordings are collected or transmitted by the app. Audio data collection does not need to be declared in the Play Store Data Safety form.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "PHOTOS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/ui/components/PickersAndDialogs.kt",
+        "app/src/main/java/com/example/ui/screens/ProfileScreen.kt",
+        "app/src/main/java/com/example/ui/screens/QrScannerScreen.kt"
+      ],
+      "evidence": "Photos selected via ActivityResultContracts.PickVisualMedia in ProfileScreen.kt and PickersAndDialogs.kt are processed strictly on-device for local avatar image display and QR code decoding (via ZXing in QrScannerScreen.kt). No photos are transferred off-device.",
+      "recommendation": "Photo access is processed entirely on-device and local-only. Under Play Store policy, local-only data processing is exempt from collection disclosure.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    }
+  ]
+}

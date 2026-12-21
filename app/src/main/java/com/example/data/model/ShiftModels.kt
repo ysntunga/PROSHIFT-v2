@@ -165,6 +165,16 @@ data class HolidayInfo(
     val isHalfDay: Boolean = false
 )
 
+data class HolidayBridgeOpportunity(
+    val title: String,
+    val bridgeDate: LocalDate,
+    val leaveDaysRequired: Int,
+    val totalRestDaysAchieved: Int,
+    val roiMultiplier: Double,
+    val descriptionTr: String,
+    val descriptionEn: String
+)
+
 data class UserProfileSummary(
     val id: String,
     val name: String,

@@ -75,6 +75,7 @@ import com.example.R
 import com.example.data.model.ShiftType
 import com.example.ui.components.LeavePetitionDialog
 import com.example.ui.components.ProShiftBrandHeader
+import com.example.ui.components.SmartHolidayBridgeCard
 import com.example.ui.components.UserAvatarImage
 import com.example.ui.components.shiftTypeVector
 import com.example.ui.components.titaniumBrushedSurface
@@ -101,6 +102,7 @@ fun TimesheetScreen(
     val stats by viewModel.timesheetStats.collectAsState()
     val settings by viewModel.userSettings.collectAsState()
     val monthDays by viewModel.monthShiftDays.collectAsState()
+    val bridgeOpps by viewModel.smartBridgeOpportunities.collectAsState()
 
     var includeNotesAndBreaks by remember { mutableStateOf(true) }
     var showPetitionDialog by remember { mutableStateOf(false) }
@@ -1166,6 +1168,23 @@ fun TimesheetScreen(
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
+
+                if (bridgeOpps.isNotEmpty()) {
+                    val opp = bridgeOpps.first()
+                    SmartHolidayBridgeCard(
+                        opportunity = opp,
+                        isEn = isEn,
+                        onApplyLeave = { bridge ->
+                            viewModel.updateDayShift(
+                                date = bridge.bridgeDate,
+                                type = ShiftType.IZIN,
+                                overtimeHours = 0.0,
+                                note = bridge.title
+                            )
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                }
 
                 // Action Button: İzin Talep Dilekçesi Hazırla
                 Surface(

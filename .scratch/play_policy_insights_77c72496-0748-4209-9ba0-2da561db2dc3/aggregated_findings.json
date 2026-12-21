@@ -1,0 +1,245 @@
+{
+    "findings": [
+        {
+            "psl_constant": "OTHER_APP_PERFORMANCE",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/data/notification/ShiftControlTileService.kt",
+                "app/src/main/java/com/example/data/notification/ShiftNotificationHelper.kt",
+                "app/src/main/java/com/example/data/notification/ShiftReminderReceiver.kt"
+            ],
+            "evidence": "The term 'telemetry' in ShiftControlTileService, ShiftNotificationHelper, and ShiftReminderReceiver refers strictly to DutyTelemetry, a local domain data structure used for calculating shift duty duration and countdown progress for UI and notifications. No app performance or diagnostic telemetry is collected or transmitted off-device.",
+            "recommendation": "No action required. DutyTelemetry remains entirely on-device for shift status UI presentation.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_1.json",
+            "finding_id": "1"
+        },
+        {
+            "psl_constant": "USER_ACCOUNT",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/data/notification/ShiftNotificationHelper.kt",
+                "firestore.test.js"
+            ],
+            "evidence": "In ShiftNotificationHelper.kt, 'uid' refers to applicationInfo.uid used locally to open system notification settings via Intent. In firestore.test.js, 'uid' refers to test fixture user IDs in Node.js unit tests. User account identifiers are stored locally via SharedPreferences and are not transmitted off-device.",
+            "recommendation": "No action required. User identifiers are processed and persisted strictly on-device.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_1.json",
+            "finding_id": "2"
+        },
+        {
+            "psl_constant": "OTHER_AUDIO",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/data/notification/ShiftNotificationHelper.kt"
+            ],
+            "evidence": "ShiftNotificationHelper.kt uses RingtoneManager locally to fetch the system's default notification sound URI for playing audible notification alerts. The app does not access, record, or transmit user-created audio files off-device.",
+            "recommendation": "No action required. System notification audio URIs are handled locally by Android framework notification channels.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_1.json",
+            "finding_id": "3"
+        },
+        {
+            "psl_constant": "OTHER_AUDIO",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/ui/components/NotificationPreferencesCard.kt"
+            ],
+            "evidence": "In NotificationPreferencesCard.kt, the notification sound button opens system sound settings via onOpenSoundSettings(). No user audio files are collected, stored, or transmitted off-device.",
+            "recommendation": "No action required. Notification sound settings interactions are strictly local and open device system preferences.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_2.json",
+            "finding_id": "4"
+        },
+        {
+            "psl_constant": "POLITICAL_RELIGIOUS_BELIEFS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/data/engine/ShiftEngine.kt"
+            ],
+            "evidence": "In ShiftEngine.kt, religiousHolidaysByYear defines a static lookup map of official public and religious holidays in Turkey (such as Ramazan and Kurban Bayram\u0131) to calculate statutory holiday shift pay on-device. No personal political or religious beliefs of the user are collected or transmitted.",
+            "recommendation": "No action required. Static holiday lookup tables used for payroll and shift calculations do not constitute personal data collection.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_2.json",
+            "finding_id": "5"
+        },
+        {
+            "psl_constant": "PERSONAL_INFO_OTHER",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/data/repository/ShiftRepository.kt",
+                "app/src/main/java/com/example/data/engine/TimesheetPdfExporter.kt"
+            ],
+            "evidence": "In ShiftRepository.kt, the user's birth date (birth_date) is saved in local SharedPreferences and passed to ShiftEngine.annualLeaveDays() to calculate legal annual leave entitlement under Turkish Labor Law Art. 53. The data remains strictly on-device and is never transmitted to remote servers.",
+            "recommendation": "No action required. Local storage of date of birth for on-device statutory leave calculations is exempt from Data Safety collection requirements.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_2.json",
+            "finding_id": "6"
+        },
+        {
+            "psl_constant": "FILES_AND_DOCS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "**Manual Sharing**: **Policy Exempt**. User triggers transfer to 3P; no disclosure or declaration needed.",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/data/engine/TimesheetPdfExporter.kt",
+                "app/src/main/java/com/example/ui/components/PdfPreviewSheet.kt"
+            ],
+            "evidence": "In TimesheetPdfExporter.kt and PdfPreviewSheet.kt, the application generates timesheet PDF documents on-device and allows users to manually export or share them via the Android Share Sheet (Intent.ACTION_SEND with application/pdf). The sharing process is entirely user-initiated to a user-selected third-party destination.",
+            "recommendation": "Ensure that file exports remain user-initiated via explicit user actions (such as tapping the Share or Export PDF button).",
+            "is_transferred": true,
+            "user_initiated": true,
+            "is_third_party": true,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "App functionality",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_2.json",
+            "finding_id": "7"
+        },
+        {
+            "psl_constant": "FILES_AND_DOCS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Manual Sharing",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/ui/screens/QrScannerScreen.kt",
+                "app/src/main/java/com/example/data/engine/TimesheetPdfExporter.kt"
+            ],
+            "evidence": "In QrScannerScreen.kt (line 1649) and TimesheetPdfExporter.kt (line 238), files/documents (text/plain and PDF exports) are shared via Intent.ACTION_SEND through the system chooser. This transfer is explicitly initiated by the user to a third-party app of their choice.",
+            "recommendation": "Manual sharing of files via system Intent.ACTION_SEND is user-initiated and third-party exempt under Google Play policy. If declared in the Data Safety form, mark as user-initiated manual sharing.",
+            "is_transferred": true,
+            "user_initiated": true,
+            "is_third_party": true,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "App functionality",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_3.json",
+            "finding_id": "8"
+        },
+        {
+            "psl_constant": "AUDIO",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/ui/components/CommonComponents.kt",
+                "app/src/main/java/com/example/ui/screens/TimesheetScreen.kt"
+            ],
+            "evidence": "Static pattern search matched the string 'record' in UI text labels ('mola durumunuzu kaydedin' in CommonComponents.kt and 'recorded with extra pay' in TimesheetScreen.kt). No actual voice or audio recording logic exists in the application.",
+            "recommendation": "No voice or sound recordings are collected or transmitted by the app. Audio data collection does not need to be declared in the Play Store Data Safety form.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_3.json",
+            "finding_id": "9"
+        },
+        {
+            "psl_constant": "PHOTOS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/ui/components/PickersAndDialogs.kt",
+                "app/src/main/java/com/example/ui/screens/ProfileScreen.kt",
+                "app/src/main/java/com/example/ui/screens/QrScannerScreen.kt"
+            ],
+            "evidence": "Photos selected via ActivityResultContracts.PickVisualMedia in ProfileScreen.kt and PickersAndDialogs.kt are processed strictly on-device for local avatar image display and QR code decoding (via ZXing in QrScannerScreen.kt). No photos are transferred off-device.",
+            "recommendation": "Photo access is processed entirely on-device and local-only. Under Play Store policy, local-only data processing is exempt from collection disclosure.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_3.json",
+            "finding_id": "10"
+        },
+        {
+            "psl_constant": "MUSIC",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Not Transferred)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/ui/components/ShiftDashboardCards.kt",
+                "app/src/main/java/com/example/ui/components/ShiftDashboardOverview.kt",
+                "app/src/main/java/com/example/ui/screens/TimesheetScreen.kt"
+            ],
+            "evidence": "Analysis of pattern 'track' shows it is strictly used for UI progress indicator styling (e.g. trackColor parameter in Compose CircularProgressIndicator). No music or audio files are accessed, collected, or transmitted off-device.",
+            "recommendation": "No action required. Music files are neither accessed nor collected by the application.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_4.json",
+            "finding_id": "11"
+        },
+        {
+            "psl_constant": "PURCHASE_HISTORY",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Not Transferred)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/example/ui/screens/CalendarScreen.kt",
+                "app/src/main/java/com/example/ui/screens/QrScannerScreen.kt",
+                "app/src/main/java/com/example/ui/viewmodel/ShiftViewModel.kt"
+            ],
+            "evidence": "Analysis of pattern 'receipt' shows it refers to QrAutoSyncReceipt, an in-memory data class confirming local QR code shift schedule synchronization between devices. No purchase history or financial transaction data is accessed, collected, or transmitted off-device.",
+            "recommendation": "No action required. Purchase history and financial transaction data are not accessed or collected by the application.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_4.json",
+            "finding_id": "12"
+        }
+    ]
+}

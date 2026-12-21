@@ -85,6 +85,7 @@ import com.example.data.model.ShiftType
 import com.example.data.notification.ShiftNotificationHelper
 import com.example.ui.components.ManualColleagueSheet
 import com.example.ui.components.ProShiftBrandHeader
+import com.example.ui.components.SmartHolidayBridgeCard
 import com.example.ui.components.ShiftTimePickerSheet
 import com.example.ui.components.UserAvatarImage
 import com.example.ui.components.shiftTypeVector
@@ -169,6 +170,7 @@ fun CalendarScreen(
     val dayShort = if (isEn) "d" else "G"
 
     val today by viewModel.currentDate.collectAsState()
+    val bridgeOpps by viewModel.smartBridgeOpportunities.collectAsState()
     val monthDate = remember(selectedYear, selectedMonth) { LocalDate.of(selectedYear, selectedMonth, 1) }
     val monthTitle = remember(monthDate, appLocale) {
         monthDate.format(DateTimeFormatter.ofPattern("MMMM yyyy", appLocale))
@@ -625,6 +627,25 @@ fun CalendarScreen(
         }
 
         Spacer(modifier = Modifier.height(10.dp))
+
+        // Smart Holiday Bridge Opportunity Card
+        if (bridgeOpps.isNotEmpty() && !isViewingFriend) {
+            val opp = bridgeOpps.first()
+            SmartHolidayBridgeCard(
+                opportunity = opp,
+                isEn = isEn,
+                onApplyLeave = { bridge ->
+                    viewModel.updateDayShift(
+                        date = bridge.bridgeDate,
+                        type = ShiftType.IZIN,
+                        overtimeHours = 0.0,
+                        note = bridge.title
+                    )
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+        }
 
         // Active Schedule Info Card (Benim Vardiyam veya Arkadaşım)
         Surface(

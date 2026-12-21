@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import android.os.Build
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -922,6 +923,128 @@ fun UserAvatarImage(
             contentScale = ContentScale.Crop,
             modifier = modifier
         )
+    }
+}
+
+/**
+ * Smart Holiday Bridge Assistant Card (Akıllı Köprü İzin Asistanı).
+ * Highlights high-ROI holiday bridge opportunities to maximize consecutive rest days.
+ */
+@Composable
+fun SmartHolidayBridgeCard(
+    opportunity: com.example.data.model.HolidayBridgeOpportunity,
+    isEn: Boolean,
+    onApplyLeave: (com.example.data.model.HolidayBridgeOpportunity) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val dyn = DynamicTheme.colors
+
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .shadow(12.dp, RoundedCornerShape(20.dp), ambientColor = ShiftOvertimeAmber)
+            .titaniumBrushedSurface(
+                shape = RoundedCornerShape(20.dp),
+                borderColor = ShiftOvertimeAmber.copy(alpha = 0.6f),
+                borderWidth = 1.2.dp,
+                elevated = true
+            ),
+        shape = RoundedCornerShape(20.dp),
+        color = Color.Transparent
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(30.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(ShiftOvertimeAmber.copy(alpha = 0.2f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text = "💡", fontSize = 16.sp)
+                    }
+                    Column {
+                        Text(
+                            text = trEn("AKILLI KÖPRÜ İZİN ASİSTANI", "SMART HOLIDAY BRIDGE ASSISTANT"),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Black,
+                            color = ShiftOvertimeAmber,
+                            letterSpacing = 1.sp
+                        )
+                        Text(
+                            text = opportunity.title,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = dyn.textPrimary
+                        )
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = ShiftOvertimeAmber.copy(alpha = 0.18f),
+                    border = BorderStroke(1.dp, ShiftOvertimeAmber.copy(alpha = 0.45f))
+                ) {
+                    Text(
+                        text = "⚡ %${(opportunity.roiMultiplier * 100).toInt()} " + trEn("Kazanç", "Gain"),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Black,
+                        color = ShiftOvertimeAmber,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+
+            Text(
+                text = if (isEn) opportunity.descriptionEn else opportunity.descriptionTr,
+                fontSize = 12.sp,
+                color = dyn.textSecondary,
+                lineHeight = 17.sp
+            )
+
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .bounceClick { onApplyLeave(opportunity) },
+                shape = RoundedCornerShape(12.dp),
+                color = Color.Transparent
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(dyn.actionGradientBrush),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(text = "🌴", fontSize = 14.sp)
+                        Text(
+                            text = trEn("1 Dokunuşla İznini Planla", "Plan Leave in 1 Tap"),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 

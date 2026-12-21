@@ -11,6 +11,7 @@ import com.example.data.model.ColleagueProfile
 import com.example.data.model.CyclePreset
 import com.example.data.model.DayOverride
 import com.example.data.model.DutyTelemetry
+import com.example.data.model.HolidayBridgeOpportunity
 import com.example.data.model.MatchType
 import com.example.data.model.ProfessionGroup
 import com.example.data.model.QrAutoSyncReceipt
@@ -183,6 +184,16 @@ class ShiftViewModel(application: Application) : AndroidViewModel(application) {
     ) { telemetry, days, stats ->
         HomeUiState.Success(telemetry, days, stats)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState.Loading)
+
+    val smartBridgeOpportunities: StateFlow<List<HolidayBridgeOpportunity>> = combine(
+        _selectedYear,
+        _selectedMonth,
+        repository.userSettings,
+        repository.dayOverrides
+    ) { year, month, settings, _ ->
+        val monthDays = repository.getMonthDays(year, month, settings)
+        ShiftEngine.computeSmartHolidayBridgeOpportunities(monthDays)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val matchResults: StateFlow<List<ShiftMatchDay>> = combine(
         _selectedColleague,

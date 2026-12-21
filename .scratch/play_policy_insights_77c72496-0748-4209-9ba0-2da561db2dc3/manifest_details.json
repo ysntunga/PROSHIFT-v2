@@ -1,0 +1,15 @@
+{
+    "app_dir": "C:\\Users\\Yasin TUNGA\\Downloads\\PROSHIFT-v2-main\\PROSHIFT-v2-main",
+    "app_label": "app_name",
+    "foreground_services": [],
+    "package_name": "com.aistudio.vardiyadongu.tkvswz",
+    "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.BIND_QUICK_SETTINGS_TILE",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+    ],
+    "target_sdk": 36
+}

@@ -1,0 +1,59 @@
+{
+  "domain": "Data Safety and Privacy",
+  "findings": [
+    {
+      "psl_constant": "OTHER_APP_PERFORMANCE",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/data/notification/ShiftControlTileService.kt",
+        "app/src/main/java/com/example/data/notification/ShiftNotificationHelper.kt",
+        "app/src/main/java/com/example/data/notification/ShiftReminderReceiver.kt"
+      ],
+      "evidence": "The term 'telemetry' in ShiftControlTileService, ShiftNotificationHelper, and ShiftReminderReceiver refers strictly to DutyTelemetry, a local domain data structure used for calculating shift duty duration and countdown progress for UI and notifications. No app performance or diagnostic telemetry is collected or transmitted off-device.",
+      "recommendation": "No action required. DutyTelemetry remains entirely on-device for shift status UI presentation.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "USER_ACCOUNT",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/data/notification/ShiftNotificationHelper.kt",
+        "firestore.test.js"
+      ],
+      "evidence": "In ShiftNotificationHelper.kt, 'uid' refers to applicationInfo.uid used locally to open system notification settings via Intent. In firestore.test.js, 'uid' refers to test fixture user IDs in Node.js unit tests. User account identifiers are stored locally via SharedPreferences and are not transmitted off-device.",
+      "recommendation": "No action required. User identifiers are processed and persisted strictly on-device.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "OTHER_AUDIO",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/data/notification/ShiftNotificationHelper.kt"
+      ],
+      "evidence": "ShiftNotificationHelper.kt uses RingtoneManager locally to fetch the system's default notification sound URI for playing audible notification alerts. The app does not access, record, or transmit user-created audio files off-device.",
+      "recommendation": "No action required. System notification audio URIs are handled locally by Android framework notification channels.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    }
+  ]
+}

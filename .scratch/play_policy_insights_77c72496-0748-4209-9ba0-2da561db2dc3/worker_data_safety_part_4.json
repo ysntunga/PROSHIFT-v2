@@ -1,0 +1,43 @@
+{
+  "domain": "Data Safety and Privacy",
+  "findings": [
+    {
+      "psl_constant": "MUSIC",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Not Transferred)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/ui/components/ShiftDashboardCards.kt",
+        "app/src/main/java/com/example/ui/components/ShiftDashboardOverview.kt",
+        "app/src/main/java/com/example/ui/screens/TimesheetScreen.kt"
+      ],
+      "evidence": "Analysis of pattern 'track' shows it is strictly used for UI progress indicator styling (e.g. trackColor parameter in Compose CircularProgressIndicator). No music or audio files are accessed, collected, or transmitted off-device.",
+      "recommendation": "No action required. Music files are neither accessed nor collected by the application.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "PURCHASE_HISTORY",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Not Transferred)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/example/ui/screens/CalendarScreen.kt",
+        "app/src/main/java/com/example/ui/screens/QrScannerScreen.kt",
+        "app/src/main/java/com/example/ui/viewmodel/ShiftViewModel.kt"
+      ],
+      "evidence": "Analysis of pattern 'receipt' shows it refers to QrAutoSyncReceipt, an in-memory data class confirming local QR code shift schedule synchronization between devices. No purchase history or financial transaction data is accessed, collected, or transmitted off-device.",
+      "recommendation": "No action required. Purchase history and financial transaction data are not accessed or collected by the application.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    }
+  ]
+}
