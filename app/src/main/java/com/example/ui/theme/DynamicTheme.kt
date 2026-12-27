@@ -211,10 +211,19 @@ fun buildDynamicThemePalette(
     department: String,
     professionGroupId: String = ProfessionGroup.SAGLIK.id,
     enabled: Boolean = true,
-    isDark: Boolean = true
+    isDark: Boolean = true,
+    colorLayerStyle: Int = 1
 ): DynamicThemePalette {
     val tone = DepartmentColorResolver.resolveDepartmentTone(department, professionGroupId)
     val seed = tone.seedColor
+
+    val (gunduzAccent, geceAccent, aksamAccent) = when (colorLayerStyle) {
+        2 -> Triple(Color(0xFF10B981), Color(0xFF3B82F6), Color(0xFFF59E0B)) // Zümrüt & Safir
+        3 -> Triple(Color(0xFFF59E0B), Color(0xFF8B5CF6), Color(0xFFF97316)) // Altın Kehribar
+        4 -> Triple(Color(0xFFA855F7), Color(0xFFEC4899), Color(0xFFF59E0B)) // Siber Menekşe
+        5 -> Triple(Color(0xFF00F5FF), Color(0xFFB800FF), Color(0xFFFF9900)) // Yüksek Kontrast Matris
+        else -> Triple(Color(0xFF06B6D4), Color(0xFF6366F1), Color(0xFFF59E0B)) // OLED Titanium Cyan
+    }
 
     if (!isDark) {
         val lightActiveChipBg = Color(0xFFE0F2FE)
@@ -405,6 +414,12 @@ fun buildDynamicThemePalette(
         textSecondary = TextSecondary,
         textMuted = TextMuted,
         textOnPrimary = TextInverted,
+        dayShiftAccent = gunduzAccent,
+        dayShiftBorder = gunduzAccent.copy(alpha = 0.65f),
+        nightShiftAccent = geceAccent,
+        nightShiftBorder = geceAccent.copy(alpha = 0.7f),
+        eveningShiftAccent = aksamAccent,
+        eveningShiftBorder = aksamAccent.copy(alpha = 0.65f),
         dayShiftBgBottom = tintedCard,
         eveningShiftBgBottom = tintedCard,
         nightShiftBgBottom = tintedCard,
@@ -434,6 +449,7 @@ fun DynamicTheme(
     professionGroupId: String = ProfessionGroup.SAGLIK.id,
     enabled: Boolean = true,
     isDarkTheme: Boolean = true,
+    colorLayerStyle: Int = 1,
     colorSchemeOverride: ColorScheme? = null,
     content: @Composable () -> Unit
 ) {
@@ -441,7 +457,8 @@ fun DynamicTheme(
         department = department,
         professionGroupId = professionGroupId,
         enabled = enabled,
-        isDark = isDarkTheme
+        isDark = isDarkTheme,
+        colorLayerStyle = colorLayerStyle
     )
 
     val animSpec = tween<Color>(durationMillis = 350)

@@ -89,7 +89,8 @@ class MainActivity : ComponentActivity() {
                 department = userSettings.department,
                 professionGroupId = userSettings.professionGroup,
                 dynamicThemeEnabled = userSettings.isOnboardingCompleted,
-                isDarkTheme = isDarkTheme
+                isDarkTheme = isDarkTheme,
+                colorLayerStyle = userSettings.colorLayerStyle
             ) {
                 ProshiftApp(
                     viewModel = viewModel,

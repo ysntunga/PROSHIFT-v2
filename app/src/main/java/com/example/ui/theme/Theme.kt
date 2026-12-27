@@ -177,6 +177,7 @@ fun ProshiftTheme(
     department: String = "",
     professionGroupId: String = ProfessionGroup.SAGLIK.id,
     dynamicThemeEnabled: Boolean = false,
+    colorLayerStyle: Int = 1,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -191,6 +192,7 @@ fun ProshiftTheme(
         professionGroupId = professionGroupId,
         enabled = dynamicThemeEnabled,
         isDarkTheme = darkTheme,
+        colorLayerStyle = colorLayerStyle,
         colorSchemeOverride = systemDynamicScheme,
         content = content
     )
@@ -203,6 +205,7 @@ fun MyApplicationTheme(
     dynamicThemeEnabled: Boolean = false,
     isDarkTheme: Boolean = true,
     dynamicColor: Boolean = false,
+    colorLayerStyle: Int = 1,
     content: @Composable () -> Unit
 ) {
     ProshiftTheme(
@@ -211,6 +214,7 @@ fun MyApplicationTheme(
         department = department,
         professionGroupId = professionGroupId,
         dynamicThemeEnabled = dynamicThemeEnabled,
+        colorLayerStyle = colorLayerStyle,
         content = content
     )
 }
