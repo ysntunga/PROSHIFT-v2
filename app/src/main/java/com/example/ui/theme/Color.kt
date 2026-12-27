@@ -42,25 +42,30 @@ val LightAccentCyan = Color(0xFF0369A1)
 val TertiaryContainerLight = Color(0xFFDBEAFE)
 val OnTertiaryContainerLight = Color(0xFF1E3A8A)
 
-// Shift Status Colors
-val ShiftGunduz = Color(0xFF06B6D4)
-val ShiftGunduzBg = Color(0x2906B6D4)
-val ShiftGunduzBorder = Color(0x6606B6D4)
+// Shift Status Colors - Refined High-Contrast OLED Palette
+val ShiftGunduz = Color(0xFF06B6D4)       // Electric Cyan Sky
+val ShiftGunduzBg = Color(0x2B06B6D4)     // 17% Cyan Sheen
+val ShiftGunduzBorder = Color(0x8006B6D4) // 50% Cyan Glow
 
-val ShiftGece = Color(0xFF6366F1)
-val ShiftGeceBg = Color(0x296366F1)
-val ShiftGeceBorder = Color(0x666366F1)
+val ShiftGece = Color(0xFF6366F1)         // Neon Indigo Violet
+val ShiftGeceBg = Color(0x2B6366F1)       // 17% Violet Sheen
+val ShiftGeceBorder = Color(0x806366F1)   // 50% Violet Glow
 
-val ShiftIzin = Color(0xFF334155)
-val ShiftIzinBg = Color(0x40334155)
-val ShiftIzinBorder = Color(0x3394A3B8)
+val ShiftAksam = Color(0xFFF59E0B)        // Golden Sunset Amber
+val ShiftAksamBg = Color(0x2BF59E0B)      // 17% Amber Sheen
+val ShiftAksamBorder = Color(0x80F59E0B)  // 50% Amber Glow
+
+val ShiftIzin = Color(0xFF334155)         // Muted Slate Navy
+val ShiftIzinBg = Color(0x3B334155)       // 23% Slate
+val ShiftIzinBorder = Color(0x4D94A3B8)   // 30% Slate Glow
 
 val ShiftOvertimeAmber = Color(0xFFF59E0B)
 val ShiftOvertimeBg = Color(0x29F59E0B)
 val ShiftOvertimeBorder = Color(0x66F59E0B)
 
-val ShiftRapor = Color(0xFFEC4899)
+val ShiftRapor = Color(0xFFEC4899)        // Bright Rose Amethyst
 val ShiftRaporBg = Color(0x29EC4899)
+val ShiftRaporBorder = Color(0x80EC4899)
 
 // Typography & Text — Dark Mode
 val TextPrimary = Color(0xFFF8FAFC)
